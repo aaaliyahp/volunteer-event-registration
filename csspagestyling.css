@@ -1,0 +1,77 @@
+/* ── Global Styles ────────────────────────────────────────── */
+body {
+    font-family: Baskerville, "Baskerville Old Face", "Times New Roman", Georgia, serif;
+    background-color: #edb9e0;
+    text-align: center;
+    line-height: 2;
+}
+
+/* ── Paragraph Styling ────────────────────────────────────── */
+p {
+    text-align: center;
+    font-size: 20px;
+}
+
+/* ── Main Content Box ─────────────────────────────────────── 
+   Centered on the page using absolute positioning           */
+.box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1300px;
+    height: 600px;
+    background-color: white;
+    padding: 10px;
+}
+
+/* ── Event Date Display ───────────────────────────────────── */
+.date {
+    color: rgb(245, 101, 230);
+    font-style: italic;
+    font-weight: 200;
+}
+
+/* ── Registration Form Grid Layout ───────────────────────── 
+   Two-column grid: labels on left, inputs on right         */
+.userInput {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    width: 60%;
+}
+
+/* ── Fieldset Styling ─────────────────────────────────────── */
+fieldset {
+    border: 3px dotted black;
+    margin: 15px;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* ── Form-level Error and Success Messages ────────────────── 
+   Displayed below the form after submission                */
+#duplicateMessage,
+#processedMessage,
+#processedMessageD,
+.errorMessageForm {
+    font-weight: bold;
+    font-size: 20px;
+    color: red;
+}
+
+/* ── Event Arrival Message ────────────────────────────────── 
+   Shown when countdown reaches zero                        */
+#message {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ── Inline Field Validation Error Messages ──────────────── 
+   Displayed beside the input field that failed validation  */
+.errorMessage {
+    color: red;
+    font-size: 0.9em;
+    grid-column: 2;
+    margin-left: 10px;
+}

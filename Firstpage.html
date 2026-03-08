@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+   <link href="csspagestyling.css" rel="stylesheet"/>
+    <!-- jQuery CDN - used for DOM manipulation and countdown timer -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>Front Page</title>
+</head>
+<body>
+    <div class="box">
+        <h1>Run for Hope: Breast Cancer 5K</h1>
+        <p>
+            Thank you for visiting and for considering volunteering for our annual Breast Cancer 5K. Your support helps fuel lifesaving programs 
+            and brings real hope to those facing this disease. If you're ready to lend a hand, please use the link below to sign up as a volunteer. 
+            We're truly grateful for your time and generosity. 
+            We will be holding the event on the date shown below.
+        </p>
+
+        <!-- Event date displayed prominently -->
+        <h1 class="date">June 30, 2026 at 5:00 AM</h1>
+
+        <!-- Message encouraging volunteers - hidden when event arrives -->
+        <p id="removeMessage">
+            We need your help to make this event possible! 
+            Join us in supporting the fight against breast cancer by volunteering your time. Click the link below to sign up and be part of something truly meaningful.
+        </p>
+
+        <!-- Countdown header - hidden when event arrives -->
+        <h2 id="remove5K">Our Breast Cancer 5K starts in:</h2>
+
+        <!-- Countdown timer display - updated every second by JavaScript -->
+        <h2><span id="timer"></span></h2>
+
+        <!-- Message shown only when the event day/time has arrived -->
+        <p id="message" style="display:none;">The big day has arrived. Yay!</p>
+
+        <!-- Link to volunteer registration page - hidden when event arrives -->
+        <div id="link"><a href="registrationPage.php">Click here to Volunteer</a></div>
+
+        <script>
+            // Wait for the DOM to fully load before running the countdown timer
+            $(document).ready(function() {
+
+                // Set the target date and time for the countdown (event start time)
+                let countdownEnd = new Date("Jun 30, 2026 5:00:00").getTime();
+
+                // Function that calculates and displays the remaining time
+                function loadTimer() {
+                    let now      = new Date().getTime();
+                    let distance = countdownEnd - now;
+
+                    // If the countdown has reached zero, hide timer elements and show arrival message
+                    if (distance < 0) {
+                        clearInterval(x);
+                        $("#timer").hide();
+                        $("#link").hide();
+                        $("#removeMessage").hide();
+                        $("#remove5K").hide();
+                        $("#message").show();
+                        return;
+                    }
+
+                    // Calculate remaining days, hours, minutes, and seconds from milliseconds
+                    let days    = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    let hours   = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    // Display the formatted countdown in the timer span
+                    $("#timer").html(days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds");
+                }
+
+                // Run the timer immediately on page load, then update every 1 second
+                loadTimer();
+                let x = setInterval(loadTimer, 1000);
+            });
+        </script>
+    </div>
+</body>
+</html>
